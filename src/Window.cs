@@ -301,7 +301,7 @@ namespace PCLightControl
             ZoneBar.SetBounds(x, S(16), iw, S(34));
 
             int bar = h - S(52), sliders = bar - S(50), block = sliders - S(92), title = block - S(74), top = S(88);
-            info.SetBounds(x, S(56), iw, S(24)); View.SetBounds(x, top, iw, title - top - S(10)); name.SetBounds(x - S(3), title, iw / 2, S(34)); note.SetBounds(x, title + S(34), iw / 2, S(24)); Status.SetBounds(x + iw / 2, title, iw - iw / 2, S(58));
+            info.SetBounds(x, S(56), iw, S(24)); View.SetBounds(x, top, iw, title - top - S(10)); name.SetBounds(x - S(3), title, iw / 2, S(34)); note.SetBounds(x, title + S(34), iw, S(24)); Status.SetBounds(x + iw / 2, title, iw - iw / 2, S(34));
 
             int cell = Math.Min(S(38), (iw - S(130)) / 15); Colors.SetBounds(x, block, iw, S(80));
             foreach (Control c in Colors.Controls) { int i = Colors.Controls.IndexOf(c); if (c is Swatch) c.SetBounds(i % 15 * cell, i / 15 * cell, cell, cell); else c.SetBounds(15 * cell + S(14), 0, S(110), S(36)); }
@@ -379,7 +379,8 @@ namespace PCLightControl
             string about = part != null ? Describe(part) + (part == Parts.Unassigned ? ". Use Set up parts to say what is plugged in here." : "") : "Click a part to change only that part"; info.Text = about; tip.SetToolTip(info, about);
             off.Text = off.AccessibleName = mode.Id == 0 && AllOff ? "Turn lights on" : "Turn lights off"; off.On = mode.Id == 0 && AllOff;
             speedText.Text = Speed.Value + "%"; brightText.Text = Bright.Value + "%"; name.Text = mode.Id == 0 ? "Lights off" : mode.Name;
-            note.Text = mode.Soft || Zones.Exists(z => z.IsRemote && Chosen(z)) ? "Needs PC Light Control running" : "Works without the app"; if (move) Arrange(); View.Invalidate();
+            note.Text = mode.Soft || Zones.Exists(z => z.IsRemote && Chosen(z)) ? "Needs PC Light Control running" : "Works without the app";
+            if (mode.Id == 0x80) note.Text = "All lights show one color: the main color of the whole screen"; if (mode.Id == 0x81) note.Text = "Along each device, the lights follow the screen from left to right and back"; if (move) Arrange(); View.Invalidate();
         }
 
         void Say(string t, bool bad) { Status.Text = t; Status.ForeColor = bad ? Color.FromArgb(255, 176, 96) : Theme.Muted; }
