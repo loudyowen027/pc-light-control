@@ -1,0 +1,6 @@
+0=129,FF8000,49,100,0,Unassigned,129
+2=129,FF8000,49,100,0,Unassigned,129
+3=129,FF8000,49,100,0,Case fans,129
+6=129,FF8000,49,100,0,Motherboard,129
+7=129,FF8000,49,100,0,Unassigned,129
+screen=primary
